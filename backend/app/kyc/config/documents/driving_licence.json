@@ -1,0 +1,25 @@
+{
+  "type": "DRIVING_LICENCE",
+  "name": "Driving licence",
+  "issuer": "State Transport Department (Parivahan format)",
+  "identify": {
+    "keywords": [["driving\\s+licen[cs]e", 3], ["\\bdl\\s+no", 2], ["transport\\s+department", 1], ["\\b(LMV|MCWG|LMV-NT|HMV)\\b", 1], ["valid\\s+till", 1]],
+    "id_field": "dl_number"
+  },
+  "versions": [
+    {"id": "card", "label": "Driving licence (smart card)", "required": ["dl_number", "name", "dob", "valid_till"], "optional": ["father_name", "address", "issue_date"]}
+  ],
+  "other_labels": ["valid\\s+till", "issue\\s+date", "class", "indian\\s+union", "issued\\s+by"],
+  "fields": {
+    "dl_number": {"label": "Licence number", "kind": "identifier", "labels": ["\\bdl\\s+no"], "strategies": ["label", "pattern"],
+                  "pattern": "[A-Z]{2}[0-9]{13}", "template": "LLDDDDDDDDDDDDD", "normaliser": "compact_upper", "validators": ["dl_number"],
+                  "sensitive": true, "mask": "last4", "min_confidence": 70},
+    "name": {"label": "Name", "kind": "name", "labels": ["^name\\b"], "normaliser": "name", "validators": ["person_name"], "compare_as": "name", "min_confidence": 70},
+    "father_name": {"label": "Son / daughter / wife of", "kind": "name", "labels": ["s\\s*/\\s*d\\s*/\\s*w\\s+of", "son\\s*/\\s*daughter"], "normaliser": "name", "validators": ["person_name"], "compare_as": "father_name", "min_confidence": 70},
+    "dob": {"label": "Date of birth", "kind": "date", "labels": ["date\\s+of\\s+birth", "\\bdob\\b"], "normaliser": "date", "validators": ["date_of_birth"], "compare_as": "dob", "min_confidence": 70},
+    "issue_date": {"label": "Issue date", "kind": "date", "labels": ["issue\\s+date", "date\\s+of\\s+issue"], "normaliser": "date", "validators": ["date_not_future"], "min_confidence": 70},
+    "valid_till": {"label": "Valid till", "kind": "date", "labels": ["valid\\s+till", "validity"], "normaliser": "date", "validators": ["expiry_date"], "min_confidence": 70},
+    "address": {"label": "Address", "kind": "address", "labels": ["^address"], "normaliser": "address", "validators": ["address_pin"], "compare_as": "address", "min_confidence": 65}
+  },
+  "notes": "Number format SS RR YYYY NNNNNNN (state code, RTO code, year of issue, serial). Older booklet licences use other formats and are not supported for automatic extraction."
+}

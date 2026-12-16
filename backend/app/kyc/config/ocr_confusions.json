@@ -1,0 +1,6 @@
+{
+  "_comment": "Characters this OCR setup can read WRONGLY WITH HIGH CONFIDENCE, so confidence scores cannot catch them. Only list confusions observed in testing; a listed character inside an identifier is sent to human confirmation unless an independent re-read resolves it.",
+  "letter_positions": {
+    "O": {"could_be": ["Q"], "evidence": "Tesseract 5 LSTM (eng) read a clearly printed 'Q' as 'O' with 99% character confidence on a synthetic PAN photo (dataset/kyc pan_rohan.jpg); re-reads at 4 scales agreed with the error."}
+  }
+}

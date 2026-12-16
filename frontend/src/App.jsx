@@ -7,6 +7,7 @@ import UploadZone from './components/UploadZone'
 import ResultCard from './components/ResultCard'
 import ResultDetail from './components/ResultDetail'
 import Evaluation from './components/Evaluation'
+import ApplicationsView from './components/kyc/ApplicationsView'
 import { Button } from './components/ui'
 import { isAccepted } from './lib/status'
 
@@ -159,6 +160,8 @@ export default function App() {
               </section>
             </div>
           </div>
+        ) : tab === 'applications' ? (
+          <ApplicationsView maxMb={health?.limits?.max_upload_mb ?? 10} />
         ) : (
           <Evaluation />
         )}

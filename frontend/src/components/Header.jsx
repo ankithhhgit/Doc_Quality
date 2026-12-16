@@ -1,7 +1,8 @@
-import { ShieldCheck, LayoutDashboard, FlaskConical } from 'lucide-react'
+import { ShieldCheck, LayoutDashboard, FlaskConical, FolderCheck } from 'lucide-react'
 
 const TABS = [
   { id: 'inspect', label: 'Inspect', icon: LayoutDashboard },
+  { id: 'applications', label: 'Applications', icon: FolderCheck },
   { id: 'evaluation', label: 'Test evaluation', icon: FlaskConical },
 ]
 

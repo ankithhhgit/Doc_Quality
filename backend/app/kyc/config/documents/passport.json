@@ -1,0 +1,33 @@
+{
+  "type": "PASSPORT",
+  "name": "Indian passport",
+  "issuer": "Ministry of External Affairs, Government of India",
+  "identify": {
+    "keywords": [["republic\\s+of\\s+india", 2], ["\\bpassport\\b", 2], ["passport\\s+no", 2], ["P<IND", 3], ["\\bfile\\s+no", 1], ["date\\s+of\\s+expiry", 1]],
+    "id_field": "passport_number"
+  },
+  "versions": [
+    {"id": "address_page", "label": "Passport last page (address)", "markers": ["old\\s+passport\\s+no|file\\s+no|name\\s+of\\s+mother"],
+     "required": ["address"], "optional": ["father_name"]},
+    {"id": "data_page", "label": "Passport data page", "markers": [],
+     "required": ["passport_number", "surname", "given_names", "dob", "expiry_date"], "optional": ["nationality", "issue_date", "sex"]}
+  ],
+  "other_labels": ["^type$", "country\\s+code", "place\\s+of\\s+birth", "^sex$", "place\\s+of\\s+issue", "name\\s+of\\s+mother", "old\\s+passport", "file\\s+no", "republic\\s+of\\s+india"],
+  "fields": {
+    "passport_number": {"label": "Passport number", "kind": "identifier", "labels": ["passport\\s+no"], "strategies": ["label"],
+                        "pattern": "[A-Z][0-9]{7}", "template": "LDDDDDDD", "normaliser": "compact_upper", "validators": ["passport_number"],
+                        "sensitive": true, "mask": "last4", "min_confidence": 70},
+    "surname": {"label": "Surname", "kind": "name", "labels": ["^surname"], "normaliser": "name", "validators": ["person_name_part"], "min_confidence": 70},
+    "given_names": {"label": "Given name(s)", "kind": "name", "labels": ["given\\s+name(\\(s\\))?"], "normaliser": "name", "validators": ["person_name_part"], "min_confidence": 70},
+    "nationality": {"label": "Nationality", "kind": "text", "labels": ["^nationality"], "normaliser": "upper", "validators": ["nationality_indian"], "min_confidence": 60},
+    "sex": {"label": "Sex", "kind": "text", "labels": ["^sex$"], "normaliser": "upper", "validators": [], "min_confidence": 60},
+    "dob": {"label": "Date of birth", "kind": "date", "labels": ["date\\s+of\\s+birth"], "normaliser": "date", "validators": ["date_of_birth"], "compare_as": "dob", "min_confidence": 70},
+    "issue_date": {"label": "Date of issue", "kind": "date", "labels": ["date\\s+of\\s+issue"], "normaliser": "date", "validators": ["date_not_future"], "min_confidence": 70},
+    "expiry_date": {"label": "Date of expiry", "kind": "date", "labels": ["date\\s+of\\s+expiry"], "normaliser": "date", "validators": ["expiry_date"], "min_confidence": 70},
+    "father_name": {"label": "Father / legal guardian", "kind": "name", "labels": ["name\\s+of\\s+father(\\s*/\\s*legal\\s+guardian)?"], "normaliser": "name", "validators": ["person_name"], "compare_as": "father_name", "min_confidence": 70},
+    "address": {"label": "Address", "kind": "address", "labels": ["^address"], "normaliser": "address", "validators": ["address_pin"], "compare_as": "address", "min_confidence": 65}
+  },
+  "derived": {"name": {"join": ["given_names", "surname"], "compare_as": "name"}},
+  "checks": ["mrz"],
+  "notes": "The address is on the passport's last page: upload it as a second image. The MRZ is cross-checked when its check digits read correctly; otherwise it is reported as unreadable, never repaired."
+}

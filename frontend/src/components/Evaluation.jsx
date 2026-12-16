@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { FlaskConical, RefreshCw, CircleCheck, CircleX, Target, Info } from 'lucide-react'
 import { getEvaluation, errorMessage, imageUrl } from '../api'
 import { Button, Card, DecisionBadge, Spinner } from './ui'
+import KycEvaluation from './kyc/KycEvaluation'
 
 const CATEGORY_LABELS = {
   clear: 'Clear', blurry: 'Blurry', dark: 'Dark', glare: 'Glare', cropped: 'Cropped',
@@ -210,6 +211,7 @@ export default function Evaluation() {
           </p>
         </div>
       )}
+      <KycEvaluation />
     </div>
   )
 }

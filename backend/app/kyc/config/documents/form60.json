@@ -1,0 +1,20 @@
+{
+  "type": "FORM_60",
+  "name": "Form 60 (declaration by a person without PAN)",
+  "issuer": "Income-tax Rules, 1962 (rule 114B) - filled in by the customer",
+  "identify": {
+    "keywords": [["form\\s+no\\.?\\s*60", 4], ["rule\\s+1\\s?14\\s?B", 2], ["does\\s+not\\s+have\\s+a\\s+permanent\\s+account\\s+number", 3]],
+    "id_field": null
+  },
+  "versions": [
+    {"id": "form", "label": "Form 60", "required": ["name", "dob", "address"], "optional": ["father_name"]}
+  ],
+  "other_labels": ["transaction", "verification", "signature"],
+  "fields": {
+    "name": {"label": "Name", "kind": "name", "labels": ["first\\s+name(\\s*/\\s*surname)?:?", "^name\\b"], "normaliser": "name", "validators": ["person_name"], "compare_as": "name", "min_confidence": 70},
+    "dob": {"label": "Date of birth", "kind": "date", "labels": ["date\\s+of\\s+birth"], "normaliser": "date", "validators": ["date_of_birth"], "compare_as": "dob", "min_confidence": 70},
+    "father_name": {"label": "Father's name", "kind": "name", "labels": ["father'?s?\\s+name"], "normaliser": "name", "validators": ["person_name"], "compare_as": "father_name", "min_confidence": 70},
+    "address": {"label": "Address", "kind": "address", "labels": ["^address"], "normaliser": "address", "validators": ["address_pin"], "compare_as": "address", "min_confidence": 65}
+  },
+  "notes": "Only printed/typed forms. A signature line is not verified (a signature cannot be judged from OCR)."
+}

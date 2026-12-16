@@ -16,19 +16,22 @@ from fastapi.staticfiles import StaticFiles
 from . import storage
 from .config import BACKEND_DIR, settings
 from .evaluation import get_evaluation
+from .kyc.api import router as kyc_router
+from .kyc.masking import install_log_masking
 from .ocr import tesseract_status
 from .pipeline import inspect_image
 from .results_store import store
 from .validation import ImageValidationError, validate_upload
 
 logger = logging.getLogger("pqg")
+install_log_masking()   # PAN / Aadhaar / account numbers never reach the logs unmasked
 
 app = FastAPI(title="Photo Quality Gate", version="0.1.0")
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(settings.cors_origins),
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["*"],
 )
 
@@ -44,8 +47,9 @@ async def reject_oversized_requests(request: Request, call_next):
     already spooled the body to disk. In production, also cap the body size at
     the reverse proxy (e.g. nginx client_max_body_size).
     """
-    if request.method == "POST" and request.url.path.startswith("/api/inspect"):
-        files = settings.max_batch_files if request.url.path.endswith("/batch") else 1
+    path = request.url.path
+    if request.method == "POST" and (path.startswith("/api/inspect") or path.startswith("/api/applications/")):
+        files = settings.max_batch_files if path.endswith("/batch") else 1
         limit = files * settings.max_upload_bytes + 1024 * 1024   # + 1 MB multipart overhead
         length = request.headers.get("content-length", "")
         if length.isdigit() and int(length) > limit:
@@ -187,6 +191,9 @@ def get_image(kind: str, image_id: str):
     if path is None:
         raise HTTPException(status_code=404, detail="Image not found.")
     return FileResponse(path)
+
+
+app.include_router(kyc_router)
 
 
 # ---------- Optional: serve the built frontend (single-process demo) ----------

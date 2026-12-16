@@ -54,6 +54,16 @@ def run_quality_checks(bgr_native: np.ndarray) -> dict[str, CheckResult]:
 
 
 def inspect_image(image_id: str, data: bytes) -> dict:
+    """Quality inspection of one image (the API's /api/inspect result)."""
+    return inspect_image_full(image_id, data)[0]
+
+
+def inspect_image_full(image_id: str, data: bytes):
+    """Like inspect_image, but also returns the OcrResult (with word boxes).
+
+    The KYC layer (app/kyc) builds on this: it needs the words and positions,
+    which are deliberately not part of the API result.
+    """
     img, orientation = correct_orientation(pil_from_bytes(data))
     storage.save_corrected(image_id, img)
 
@@ -80,4 +90,4 @@ def inspect_image(image_id: str, data: bytes) -> dict:
         "checks": {name: c.to_dict() for name, c in checks.items()},
         "ocr": ocr_out,
         "classification": classify(ocr.text) if (accepted and ocr.available) else None,
-    }
+    }, ocr

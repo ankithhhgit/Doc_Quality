@@ -42,7 +42,7 @@ function ImageViewer({ r }) {
   )
 }
 
-function ChecksTable({ checks }) {
+export function ChecksTable({ checks }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-sm">

@@ -42,3 +42,57 @@ export function errorMessage(err) {
   return data?.error?.message || (typeof data?.detail === 'string' ? data.detail : null)
     || `Request failed (HTTP ${err.response.status}).`
 }
+
+// ---------------- KYC applications (multi-document) ----------------
+
+export async function getWorkflows() {
+  return (await http.get('/api/kyc/workflows')).data.workflows
+}
+
+export async function getDocumentTypes() {
+  return (await http.get('/api/kyc/document-types')).data
+}
+
+export async function listApplications() {
+  return (await http.get('/api/applications')).data.applications
+}
+
+export async function createApplication(workflowId, reference) {
+  return (await http.post('/api/applications', { workflow_id: workflowId, reference: reference || null })).data
+}
+
+export async function getApplication(id) {
+  return (await http.get(`/api/applications/${encodeURIComponent(id)}`)).data
+}
+
+export async function deleteApplication(id) {
+  return (await http.delete(`/api/applications/${encodeURIComponent(id)}`)).data
+}
+
+function fileForm(file) {
+  const form = new FormData()
+  form.append('file', file)
+  return form
+}
+
+/** Upload one document into an application, or replace an existing one (replaceId). */
+export async function uploadDocument(appId, file, replaceId, onUploadProgress) {
+  const base = `/api/applications/${encodeURIComponent(appId)}/documents`
+  const url = replaceId ? `${base}/${encodeURIComponent(replaceId)}/replace` : base
+  const res = await http.post(url, fileForm(file), {
+    onUploadProgress: (e) => e.total && onUploadProgress?.(Math.round((100 * e.loaded) / e.total)),
+  })
+  return res.data
+}
+
+export async function reprocessDocument(appId, docId) {
+  return (await http.post(`/api/applications/${encodeURIComponent(appId)}/documents/${encodeURIComponent(docId)}/reprocess`)).data
+}
+
+export async function deleteDocument(appId, docId) {
+  return (await http.delete(`/api/applications/${encodeURIComponent(appId)}/documents/${encodeURIComponent(docId)}`)).data
+}
+
+export async function getKycEvaluation(refresh = false) {
+  return (await http.get('/api/kyc/evaluate', { params: { refresh }, timeout: 300_000 })).data
+}

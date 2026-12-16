@@ -1,0 +1,18 @@
+{
+  "_comment": "Listed so the UI can be honest about scope. None of these have extraction, validation or tests yet, so the system does NOT claim to support them: uploads of these are reported as unidentified and routed to manual review.",
+  "planned": [
+    {"type": "NREGA_JOB_CARD", "name": "NREGA job card"},
+    {"type": "NPR_LETTER", "name": "National Population Register letter"},
+    {"type": "RATION_CARD", "name": "Ration card"},
+    {"type": "MARKSHEET_10", "name": "Class 10 marksheet"},
+    {"type": "MARKSHEET_12", "name": "Class 12 marksheet"},
+    {"type": "UNIVERSITY_MARKSHEET", "name": "University marksheet"},
+    {"type": "DEGREE_CERTIFICATE", "name": "Degree certificate"},
+    {"type": "BANK_STATEMENT_IN", "name": "Bank statement"},
+    {"type": "BANK_PASSBOOK", "name": "Bank passbook"},
+    {"type": "CANCELLED_CHEQUE", "name": "Cancelled cheque"},
+    {"type": "FORM_16", "name": "Form 16"},
+    {"type": "SALARY_SLIP", "name": "Salary slip"},
+    {"type": "UTILITY_BILL", "name": "Electricity / utility bill"}
+  ]
+}

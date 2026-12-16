@@ -1,0 +1,26 @@
+{
+  "type": "VOTER_ID",
+  "name": "Voter ID (EPIC)",
+  "issuer": "Election Commission of India",
+  "identify": {
+    "keywords": [["election\\s+commission\\s+of\\s+india", 3], ["\\belector", 2], ["identity\\s+card", 0.5], ["\\bepic\\b", 1]],
+    "id_field": "epic_number"
+  },
+  "versions": [
+    {"id": "age_version", "label": "EPIC (older design: age as on a date)", "markers": ["age\\s+as\\s+[o0]n"], "required": ["epic_number", "name", "age"], "optional": ["father_name", "address", "sex"]},
+    {"id": "dob_version", "label": "EPIC (date of birth)", "markers": [], "required": ["epic_number", "name", "dob"], "optional": ["father_name", "address", "gender"]}
+  ],
+  "other_labels": ["gender", "^sex", "elector\\s+photo", "election\\s+commission"],
+  "fields": {
+    "epic_number": {"label": "EPIC number", "kind": "identifier", "labels": [], "strategies": ["pattern"], "pattern": "[A-Z]{3}[0-9]{7}", "template": "LLLDDDDDDD",
+                    "normaliser": "compact_upper", "validators": ["epic_number"], "sensitive": true, "mask": "last4", "min_confidence": 70},
+    "name": {"label": "Elector's name", "kind": "name", "labels": ["elector'?s?\\s+name", "^name\\b"], "normaliser": "name", "validators": ["person_name"], "compare_as": "name", "min_confidence": 70},
+    "father_name": {"label": "Relative's name", "kind": "name", "labels": ["father'?s?\\s+name", "husband'?s?\\s+name", "mother'?s?\\s+name"], "normaliser": "name", "validators": ["person_name"], "compare_as": "father_name", "min_confidence": 70},
+    "gender": {"label": "Gender", "kind": "text", "labels": ["^gender"], "normaliser": "upper", "validators": [], "min_confidence": 60},
+    "sex": {"label": "Sex", "kind": "text", "labels": ["^sex"], "normaliser": "upper", "validators": [], "min_confidence": 60},
+    "dob": {"label": "Date of birth", "kind": "date", "labels": ["date\\s+of\\s+birth"], "normaliser": "date", "validators": ["date_of_birth"], "compare_as": "dob", "min_confidence": 70},
+    "age": {"label": "Age (as on date)", "kind": "number", "labels": ["age\\s+as\\s+[o0]n(\\s+[0-9./\\-]+)?:?"], "normaliser": "age", "validators": ["voter_age"], "compare_as": "age", "min_confidence": 70},
+    "address": {"label": "Address", "kind": "address", "labels": ["^address"], "normaliser": "address", "validators": ["address_pin"], "compare_as": "address", "min_confidence": 65}
+  },
+  "notes": "Two card versions are handled: newer cards print a date of birth, older ones print the age as on a qualifying date. The address is often on the back of the card."
+}

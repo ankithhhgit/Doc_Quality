@@ -7,7 +7,7 @@ We call image_to_data (not image_to_string) once: it returns every word with
 its confidence (0-100) and position, which gives us both the text and the
 *evidence quality* used by the readability and document-presence checks.
 """
-from dataclasses import asdict, dataclass, field
+from dataclasses import dataclass, field
 from functools import lru_cache
 
 import numpy as np
@@ -45,11 +45,17 @@ class OcrResult:
     mean_confidence: float | None = None  # mean over tokens of >= 2 characters
     error: str | None = None
     words: list = field(default_factory=list, repr=False)  # (text, conf) pairs, internal
+    # Internal, for field extraction (KYC layer): one dict per word with its
+    # box normalised to 0-1 of the image, plus the OCR line it belongs to.
+    # Never returned by the API: it would duplicate (sensitive) OCR text.
+    tokens: list = field(default_factory=list, repr=False)
+    # Internal: the grayscale image OCR ran on (token boxes refer to it), so the
+    # KYC layer can re-read an identifier's crop. Never serialised.
+    image: object = field(default=None, repr=False)
 
     def to_dict(self) -> dict:
-        d = asdict(self)
-        d.pop("words")
-        return d
+        return {k: getattr(self, k) for k in
+                ("available", "text", "word_count", "confident_words", "mean_confidence", "error")}
 
 
 def _prepare(img: Image.Image) -> Image.Image:
@@ -67,8 +73,9 @@ def run_ocr(img: Image.Image, psm: int = 3) -> OcrResult:
     if not tesseract_status()["available"]:
         return OcrResult(False, error="OCR unavailable: Tesseract is not installed on the server.")
     t = settings.thresholds
+    prepared = _prepare(img)
     try:
-        data = pytesseract.image_to_data(_prepare(img), output_type=pytesseract.Output.DICT,
+        data = pytesseract.image_to_data(prepared, output_type=pytesseract.Output.DICT,
                                          config=f"--psm {psm}", timeout=t.ocr_timeout_s)
     except RuntimeError:  # pytesseract raises RuntimeError on timeout
         return OcrResult(False, error=f"OCR timed out after {t.ocr_timeout_s}s.")
@@ -76,7 +83,8 @@ def run_ocr(img: Image.Image, psm: int = 3) -> OcrResult:
         return OcrResult(False, error=f"OCR failed: {str(exc)[:200]}")
 
     lines: dict[tuple, list[str]] = {}
-    words, confs = [], []
+    words, confs, tokens = [], [], []
+    pw, ph = prepared.size
     for i, raw in enumerate(data["text"]):
         word = raw.strip()
         conf = float(data["conf"][i])
@@ -84,6 +92,11 @@ def run_ocr(img: Image.Image, psm: int = 3) -> OcrResult:
             continue
         words.append((word, conf))
         key = (data["block_num"][i], data["par_num"][i], data["line_num"][i])
+        tokens.append({
+            "text": word, "conf": conf, "line": key,
+            "box": (data["left"][i] / pw, data["top"][i] / ph,
+                    data["width"][i] / pw, data["height"][i] / ph),
+        })
         lines.setdefault(key, []).append(word)
         if len(word) >= 2:
             confs.append(conf)
@@ -102,5 +115,5 @@ def run_ocr(img: Image.Image, psm: int = 3) -> OcrResult:
         available=True, text="\n".join(out).strip(), word_count=len(words),
         confident_words=confident,
         mean_confidence=round(float(np.mean(confs)), 1) if confs else None,
-        words=words,
+        words=words, tokens=tokens, image=prepared,
     )

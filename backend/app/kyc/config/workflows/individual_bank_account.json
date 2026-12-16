@@ -1,0 +1,37 @@
+{
+  "id": "individual_bank_account",
+  "name": "Individual bank account (India) - demonstration policy",
+  "description": "Document requirements for opening an account for an individual, modelled on the RBI KYC Master Direction. Each bank applies its own board-approved KYC policy; this configuration is a demonstration, not legal advice.",
+  "sources": [
+    {"title": "RBI Master Direction - Know Your Customer (KYC) Direction, 2016 (updated as on 14 August 2025)",
+     "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
+     "used": ["para 3(a)(xiv): definition of Officially Valid Document (OVD)", "para 16(ab): proof of possession of Aadhaar or any OVD containing identity and address", "para 16(b): PAN or equivalent e-document or Form No. 60", "para 16, Explanation 1: Aadhaar number to be redacted where authentication is not required"]}
+  ],
+  "requirements": [
+    {
+      "id": "pan_or_form60",
+      "label": "PAN or Form 60",
+      "description": "Permanent Account Number, or Form No. 60 if the customer has no PAN.",
+      "source": "RBI KYC Direction para 16(b)",
+      "any_of": ["PAN", "FORM_60"],
+      "eligibility": {"PAN": {"pan_holder_types": ["P"]}}
+    },
+    {
+      "id": "identity_and_address",
+      "label": "Proof of identity and address (OVD)",
+      "description": "Proof of possession of Aadhaar or another Officially Valid Document showing the customer's identity and address.",
+      "source": "RBI KYC Direction para 3(a)(xiv) and 16(ab)",
+      "any_of": ["AADHAAR", "PASSPORT", "DRIVING_LICENCE", "VOTER_ID", "NREGA_JOB_CARD", "NPR_LETTER"],
+      "required_fields": ["name", "address"],
+      "eligibility": {
+        "PASSPORT": {"not_expired": "expiry_date"},
+        "DRIVING_LICENCE": {"not_expired": "valid_till"},
+        "AADHAAR": {"aadhaar_masked": true}
+      }
+    }
+  ],
+  "consistency": {
+    "blocking": ["name", "dob", "father_name"],
+    "informational": ["address"]
+  }
+}

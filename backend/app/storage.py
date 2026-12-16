@@ -11,7 +11,7 @@ from .config import settings
 
 _ID_RE = re.compile(r"^[0-9a-f]{32}$")
 _EXT = {"jpeg": ".jpg", "png": ".png"}
-KINDS = ("originals", "corrected")
+KINDS = ("originals", "corrected", "redacted")
 
 
 def ensure_dirs() -> None:
@@ -42,6 +42,15 @@ def save_corrected(image_id: str, img) -> Path:
     return path
 
 
+def save_redacted(image_id: str, img) -> Path:
+    """Display copy with identifier regions blacked out (KYC layer)."""
+    folder = settings.storage_dir / "redacted"
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{image_id}.jpg"
+    img.convert("RGB").save(path, "JPEG", quality=88)
+    return path
+
+
 def find_image(kind: str, image_id: str) -> Path | None:
     """Resolve a stored file. Returns None for anything that isn't a valid id/kind."""
     if kind not in KINDS or not _ID_RE.fullmatch(image_id):
@@ -52,3 +61,22 @@ def find_image(kind: str, image_id: str) -> Path | None:
         if candidate.is_file():
             return candidate
     return None
+
+
+def delete_image(image_id: str) -> int:
+    """Delete every stored copy (original + corrected) of one image. Returns files removed."""
+    if not _ID_RE.fullmatch(image_id):
+        return 0
+    removed = 0
+    for kind in KINDS:
+        for ext in (".jpg", ".png"):
+            path = settings.storage_dir / kind / f"{image_id}{ext}"
+            if path.is_file():
+                path.unlink()
+                removed += 1
+    return removed
+
+
+def read_original(image_id: str) -> bytes | None:
+    path = find_image("originals", image_id)
+    return path.read_bytes() if path else None

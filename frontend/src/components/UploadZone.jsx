@@ -7,7 +7,7 @@ import { Button, Card } from './ui'
  * `capture="environment"` asks mobile browsers to open the rear camera directly;
  * desktop browsers ignore it and show a normal file picker.
  */
-export default function UploadZone({ onFiles, maxMb }) {
+export default function UploadZone({ onFiles, maxMb, title = 'Upload document photos', hint = 'Several at once is fine.', disabled = false }) {
   const [dragging, setDragging] = useState(false)
   const filesRef = useRef(null)
   const cameraRef = useRef(null)
@@ -32,16 +32,16 @@ export default function UploadZone({ onFiles, maxMb }) {
       <div className="mx-auto grid size-12 place-items-center rounded-full bg-slate-100">
         <ImagePlus className="size-6 text-slate-600" aria-hidden />
       </div>
-      <h2 className="mt-4 text-base font-semibold">Upload document photos</h2>
+      <h2 className="mt-4 text-base font-semibold">{title}</h2>
       <p className="mt-1 text-sm text-slate-500">
         <span className="hidden sm:inline">Drag and drop images here, or choose files. </span>
-        JPG or PNG, up to {maxMb} MB each. Several at once is fine.
+        JPG or PNG, up to {maxMb} MB each. {hint}
       </p>
       <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
-        <Button variant="primary" onClick={() => filesRef.current?.click()}>
+        <Button variant="primary" disabled={disabled} onClick={() => filesRef.current?.click()}>
           <Upload className="size-4" aria-hidden /> Choose files
         </Button>
-        <Button onClick={() => cameraRef.current?.click()}>
+        <Button disabled={disabled} onClick={() => cameraRef.current?.click()}>
           <Camera className="size-4" aria-hidden /> Take photo
         </Button>
       </div>

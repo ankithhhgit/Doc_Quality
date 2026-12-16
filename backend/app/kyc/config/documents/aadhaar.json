@@ -1,0 +1,33 @@
+{
+  "type": "AADHAAR",
+  "name": "Aadhaar (proof of possession)",
+  "issuer": "Unique Identification Authority of India (UIDAI)",
+  "identify": {
+    "keywords": [["unique\\s+identification", 3], ["\\baadhaar\\b", 2], ["X{4}\\s*X{4}\\s*\\d{4}", 2], ["\\b[2-9]\\d{3}\\s\\d{4}\\s\\d{4}\\b", 2], ["government\\s+of\\s+india", 0.5]],
+    "id_field": "aadhaar_number"
+  },
+  "versions": [
+    {"id": "letter", "label": "Aadhaar letter / e-Aadhaar", "markers": ["e-?aadhaar|aadhaar\\s+letter|^to$"],
+     "required": ["name", ["dob", "yob"], "address", "aadhaar_number"], "optional": ["gender", "father_name"]},
+    {"id": "card_back", "label": "Aadhaar card - back (address side)", "markers": ["^address"],
+     "required": ["address", "aadhaar_number"], "optional": ["father_name"]},
+    {"id": "card_front", "label": "Aadhaar card - front", "markers": [],
+     "required": ["name", ["dob", "yob"], "aadhaar_number"], "optional": ["gender"]}
+  ],
+  "other_labels": ["government\\s+of\\s+india", "unique\\s+identification", "aadhaar\\s+no", "^to$", "e-?aadhaar"],
+  "fields": {
+    "aadhaar_number": {
+      "label": "Aadhaar number", "kind": "identifier", "labels": [], "strategies": ["pattern"],
+      "pattern": "(X{8}|[2-9][0-9]{7})[0-9]{4}", "template": "MMMMMMMMDDDD",
+      "normaliser": "compact_upper", "validators": ["aadhaar_number"], "sensitive": true, "mask": "aadhaar", "min_confidence": 70
+    },
+    "name": {"label": "Name", "kind": "name", "labels": ["^to$"], "strategies": ["label", "line_above:dob|year\\s+of\\s+birth"],
+             "normaliser": "name", "validators": ["person_name"], "compare_as": "name", "min_confidence": 70},
+    "dob": {"label": "Date of birth", "kind": "date", "labels": ["\\bdob\\b", "date\\s+of\\s+birth"], "normaliser": "date", "validators": ["date_of_birth"], "compare_as": "dob", "min_confidence": 70},
+    "yob": {"label": "Year of birth", "kind": "year", "labels": ["year\\s+of\\s+birth"], "normaliser": "year", "validators": ["year_of_birth"], "compare_as": "yob", "min_confidence": 70},
+    "gender": {"label": "Gender", "kind": "text", "labels": [], "strategies": ["pattern"], "pattern": "MALE|FEMALE|TRANSGENDER", "normaliser": "upper", "validators": [], "min_confidence": 60},
+    "father_name": {"label": "Relative (S/O, D/O, W/O, C/O)", "kind": "name", "labels": [], "strategies": ["prefix:[SDWC]/O"], "normaliser": "name", "validators": ["person_name"], "compare_as": "father_name", "min_confidence": 70},
+    "address": {"label": "Address", "kind": "address", "labels": ["^address"], "strategies": ["label", "from_prefix:[SDWC]\\s*/\\s*O\\b"], "normaliser": "address", "validators": ["address_pin"], "compare_as": "address", "min_confidence": 65}
+  },
+  "notes": "Image-based handling only. The full Aadhaar number is never stored or shown: masked copies are expected (RBI KYC Direction para 16, Explanation 1). Aadhaar authentication / offline XML verification is out of scope."
+}

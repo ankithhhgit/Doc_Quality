@@ -1,0 +1,461 @@
+{
+  "note": "Synthetic, fictional data. Field values are ground truth for extraction accuracy; identifiers are compared by keyed fingerprint so the evaluator never prints them.",
+  "workflow": "individual_bank_account",
+  "documents": [
+    {
+      "file": "pan_clear.jpg",
+      "expected_type": "PAN",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "pan_number": "ABCPE1234F",
+        "name": "ANANYA RAO SAMPLE",
+        "father_name": "VIKRAM RAO SAMPLE",
+        "dob": "2005-05-12"
+      },
+      "description": "Complete, clear PAN card."
+    },
+    {
+      "file": "pan_clear_second_photo.jpg",
+      "expected_type": "PAN",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "pan_number": "ABCPE1234F",
+        "name": "ANANYA RAO SAMPLE",
+        "dob": "2005-05-12"
+      },
+      "description": "Another photo of the same PAN card (duplicate scenario)."
+    },
+    {
+      "file": "pan_other_number.jpg",
+      "expected_type": "PAN",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "name": "ANANYA RAO SAMPLE",
+        "dob": "2005-05-12",
+        "pan_number": "ABCPE9876K"
+      },
+      "description": "Same name and DOB, different (fictional) PAN number."
+    },
+    {
+      "file": "pan_partial_number.jpg",
+      "expected_type": "PAN",
+      "expected_status": "EXTRACTION_INCOMPLETE",
+      "fields": {
+        "name": "ANANYA RAO SAMPLE",
+        "dob": "2005-05-12"
+      },
+      "description": "Sharp photo; only the first 6 PAN characters are on the card (rest torn off)."
+    },
+    {
+      "file": "pan_number_missing.jpg",
+      "expected_type": "PAN",
+      "expected_status": "EXTRACTION_INCOMPLETE",
+      "fields": {
+        "name": "ANANYA RAO SAMPLE",
+        "dob": "2005-05-12"
+      },
+      "description": "Sharp photo; PAN number area blank/covered."
+    },
+    {
+      "file": "pan_bottom_cut.jpg",
+      "expected_type": "PAN",
+      "expected_status": "EXTRACTION_INCOMPLETE",
+      "fields": {
+        "pan_number": "ABCPE1234F"
+      },
+      "description": "Card physically cut: name and date of birth missing."
+    },
+    {
+      "file": "pan_blurry.jpg",
+      "expected_type": "PAN",
+      "expected_status": "QUALITY_FAILED",
+      "fields": {},
+      "description": "Out-of-focus PAN card."
+    },
+    {
+      "file": "pan_rohan.jpg",
+      "expected_type": "PAN",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "pan_number": "BQRPM5678K",
+        "name": "ROHAN MEHTA TESTCASE",
+        "father_name": "SURESH MEHTA TESTCASE",
+        "dob": "1990-11-03"
+      },
+      "description": "Clear PAN card, second person."
+    },
+    {
+      "file": "dl_ananya.jpg",
+      "expected_type": "DRIVING_LICENCE",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "dl_number": "KA0120230012345",
+        "name": "ANANYA RAO SAMPLE",
+        "dob": "2005-05-12",
+        "valid_till": "2045-05-11",
+        "address": "FLAT 4B, TEST RESIDENCY, 12 EXAMPLE ROAD, INDIRANAGAR, BENGALURU, KARNATAKA 560038"
+      },
+      "description": "Clear driving licence."
+    },
+    {
+      "file": "dl_ananya_dob_2004.jpg",
+      "expected_type": "DRIVING_LICENCE",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "dl_number": "KA0120230012345",
+        "name": "ANANYA RAO SAMPLE",
+        "dob": "2004-05-12"
+      },
+      "description": "Driving licence whose DOB (2004) conflicts with the PAN (2005)."
+    },
+    {
+      "file": "dl_rohan.jpg",
+      "expected_type": "DRIVING_LICENCE",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "dl_number": "MH1220150004567",
+        "name": "ROHAN MEHTA TESTCASE",
+        "dob": "1990-11-03",
+        "address": "HOUSE 22, SAMPLE NAGAR, NEAR DEMO PARK, KOTHRUD, PUNE, MAHARASHTRA 411038"
+      },
+      "description": "Clear driving licence, second person."
+    },
+    {
+      "file": "dl_address_cut.jpg",
+      "expected_type": "DRIVING_LICENCE",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "dl_number": "KA0120230012345",
+        "name": "ANANYA RAO SAMPLE",
+        "dob": "2005-05-12"
+      },
+      "description": "Licence with the address part cut off: complete as a licence, but cannot prove address."
+    },
+    {
+      "file": "passport_data_ananya.jpg",
+      "expected_type": "PASSPORT",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "passport_number": "Z1234567",
+        "surname": "SAMPLE",
+        "given_names": "ANANYA RAO",
+        "dob": "2005-05-12",
+        "expiry_date": "2033-01-09"
+      },
+      "description": "Passport data page."
+    },
+    {
+      "file": "passport_address_ananya.jpg",
+      "expected_type": "PASSPORT",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "address": "FLAT 4B, TEST RESIDENCY, 12 EXAMPLE ROAD, INDIRANAGAR, BENGALURU, KARNATAKA 560038",
+        "father_name": "VIKRAM RAO SAMPLE"
+      },
+      "description": "Passport last page with the address."
+    },
+    {
+      "file": "passport_data_rohan_expired.jpg",
+      "expected_type": "PASSPORT",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "passport_number": "Y7654321",
+        "dob": "1990-11-03",
+        "expiry_date": "2026-03-04"
+      },
+      "description": "Readable passport that expired on 04/03/2026."
+    },
+    {
+      "file": "passport_address_rohan.jpg",
+      "expected_type": "PASSPORT",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "address": "HOUSE 22, SAMPLE NAGAR, NEAR DEMO PARK, KOTHRUD, PUNE, MAHARASHTRA 411038"
+      },
+      "description": "Passport last page, second person."
+    },
+    {
+      "file": "aadhaar_front_ananya.jpg",
+      "expected_type": "AADHAAR",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "aadhaar_number": "XXXXXXXX4821",
+        "name": "ANANYA RAO SAMPLE",
+        "dob": "2005-05-12"
+      },
+      "description": "Masked Aadhaar card, front."
+    },
+    {
+      "file": "aadhaar_back_ananya.jpg",
+      "expected_type": "AADHAAR",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "aadhaar_number": "XXXXXXXX4821",
+        "address": "FLAT 4B, TEST RESIDENCY, 12 EXAMPLE ROAD, INDIRANAGAR, BENGALURU, KARNATAKA 560038"
+      },
+      "description": "Masked Aadhaar card, back (address)."
+    },
+    {
+      "file": "aadhaar_letter_rohan.jpg",
+      "expected_type": "AADHAAR",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "aadhaar_number": "XXXXXXXX7310",
+        "name": "ROHAN MEHTA TESTCASE",
+        "dob": "1990-11-03",
+        "address": "HOUSE 22, SAMPLE NAGAR, NEAR DEMO PARK, KOTHRUD, PUNE, MAHARASHTRA 411038"
+      },
+      "description": "Masked e-Aadhaar letter."
+    },
+    {
+      "file": "aadhaar_unmasked_rohan.jpg",
+      "expected_type": "AADHAAR",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "name": "ROHAN MEHTA TESTCASE",
+        "dob": "1990-11-03",
+        "aadhaar_number": "987654321012"
+      },
+      "description": "Aadhaar front with the full number visible: readable, but must be redacted (policy)."
+    },
+    {
+      "file": "voter_new_rohan.jpg",
+      "expected_type": "VOTER_ID",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "epic_number": "QWE7654321",
+        "name": "ROHAN MEHTA TESTCASE",
+        "dob": "1990-11-03",
+        "address": "HOUSE 22, SAMPLE NAGAR, NEAR DEMO PARK, KOTHRUD, PUNE, MAHARASHTRA 411038"
+      },
+      "description": "Voter ID, date-of-birth version."
+    },
+    {
+      "file": "voter_old_ananya.jpg",
+      "expected_type": "VOTER_ID",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "epic_number": "XYZ1234567",
+        "name": "ANANYA RAO SAMPLE",
+        "address": "FLAT 4B, TEST RESIDENCY, 12 EXAMPLE ROAD, INDIRANAGAR, BENGALURU, KARNATAKA 560038"
+      },
+      "description": "Voter ID, older age-as-on version."
+    },
+    {
+      "file": "form60_rohan.jpg",
+      "expected_type": "FORM_60",
+      "expected_status": "DOCUMENT_COMPLETE",
+      "fields": {
+        "name": "ROHAN MEHTA TESTCASE",
+        "dob": "1990-11-03",
+        "address": "HOUSE 22, SAMPLE NAGAR, NEAR DEMO PARK, KOTHRUD, PUNE, MAHARASHTRA 411038"
+      },
+      "description": "Form 60 (no PAN)."
+    },
+    {
+      "file": "unrelated_landscape.jpg",
+      "expected_type": null,
+      "expected_status": "DOCUMENT_UNIDENTIFIED",
+      "fields": {},
+      "description": "Landscape photo, not a document."
+    },
+    {
+      "file": "unsupported_invoice.jpg",
+      "expected_type": null,
+      "expected_status": "DOCUMENT_UNIDENTIFIED",
+      "fields": {},
+      "description": "A real document, but not a KYC type."
+    }
+  ],
+  "applications": [
+    {
+      "id": "pan_dl",
+      "documents": [
+        "pan_clear.jpg",
+        "dl_ananya.jpg"
+      ],
+      "expected_status": "READY_FOR_VERIFICATION",
+      "expected_mismatches": [],
+      "description": "PAN + driving licence, consistent."
+    },
+    {
+      "id": "pan_dl_dob_conflict",
+      "documents": [
+        "pan_clear.jpg",
+        "dl_ananya_dob_2004.jpg"
+      ],
+      "expected_status": "NEEDS_REVIEW",
+      "expected_mismatches": [
+        "dob"
+      ],
+      "description": "DOB 2005 vs 2004."
+    },
+    {
+      "id": "pan_passport",
+      "documents": [
+        "pan_clear.jpg",
+        "passport_data_ananya.jpg",
+        "passport_address_ananya.jpg"
+      ],
+      "expected_status": "READY_FOR_VERIFICATION",
+      "expected_mismatches": [],
+      "description": "PAN + passport (both pages)."
+    },
+    {
+      "id": "pan_passport_no_address_page",
+      "documents": [
+        "pan_clear.jpg",
+        "passport_data_ananya.jpg"
+      ],
+      "expected_status": "ACTION_REQUIRED",
+      "expected_mismatches": [],
+      "description": "Passport data page alone has no address."
+    },
+    {
+      "id": "form60_dl",
+      "documents": [
+        "form60_rohan.jpg",
+        "dl_rohan.jpg"
+      ],
+      "expected_status": "READY_FOR_VERIFICATION",
+      "expected_mismatches": [],
+      "description": "Form 60 instead of PAN."
+    },
+    {
+      "id": "partial_pan_dl",
+      "documents": [
+        "pan_partial_number.jpg",
+        "dl_ananya.jpg"
+      ],
+      "expected_status": "ACTION_REQUIRED",
+      "expected_mismatches": [],
+      "description": "PAN number cut off."
+    },
+    {
+      "id": "duplicate_pan",
+      "documents": [
+        "pan_clear.jpg",
+        "pan_clear_second_photo.jpg",
+        "dl_ananya.jpg"
+      ],
+      "expected_status": "READY_FOR_VERIFICATION",
+      "expected_mismatches": [],
+      "description": "Second photo of the same PAN: a note, ignored."
+    },
+    {
+      "id": "two_different_pans",
+      "documents": [
+        "pan_clear.jpg",
+        "pan_other_number.jpg",
+        "dl_ananya.jpg"
+      ],
+      "expected_status": "NEEDS_REVIEW",
+      "expected_mismatches": [],
+      "description": "Two different PAN numbers for one applicant: identity conflict."
+    },
+    {
+      "id": "blurry_pan_only",
+      "documents": [
+        "pan_blurry.jpg"
+      ],
+      "expected_status": "ACTION_REQUIRED",
+      "expected_mismatches": [],
+      "description": "Blurry PAN."
+    },
+    {
+      "id": "pan_and_unrelated",
+      "documents": [
+        "pan_clear.jpg",
+        "unrelated_landscape.jpg"
+      ],
+      "expected_status": "ACTION_REQUIRED",
+      "expected_mismatches": [],
+      "description": "Unrelated image uploaded."
+    },
+    {
+      "id": "expired_passport",
+      "documents": [
+        "pan_rohan.jpg",
+        "passport_data_rohan_expired.jpg",
+        "passport_address_rohan.jpg"
+      ],
+      "expected_status": "VALIDATION_FAILED",
+      "expected_mismatches": [],
+      "description": "Only OVD is an expired passport."
+    },
+    {
+      "id": "pan_aadhaar_card",
+      "documents": [
+        "pan_clear.jpg",
+        "aadhaar_front_ananya.jpg",
+        "aadhaar_back_ananya.jpg"
+      ],
+      "expected_status": "READY_FOR_VERIFICATION",
+      "expected_mismatches": [],
+      "description": "PAN + masked Aadhaar (front and back)."
+    },
+    {
+      "id": "pan_aadhaar_letter",
+      "documents": [
+        "pan_rohan.jpg",
+        "aadhaar_letter_rohan.jpg"
+      ],
+      "expected_status": "READY_FOR_VERIFICATION",
+      "expected_mismatches": [],
+      "description": "PAN + e-Aadhaar letter."
+    },
+    {
+      "id": "unmasked_aadhaar",
+      "documents": [
+        "pan_rohan.jpg",
+        "aadhaar_unmasked_rohan.jpg"
+      ],
+      "expected_status": "VALIDATION_FAILED",
+      "expected_mismatches": [],
+      "description": "Aadhaar not redacted."
+    },
+    {
+      "id": "pan_voter",
+      "documents": [
+        "pan_rohan.jpg",
+        "voter_new_rohan.jpg"
+      ],
+      "expected_status": "READY_FOR_VERIFICATION",
+      "expected_mismatches": [],
+      "description": "PAN + voter ID."
+    },
+    {
+      "id": "pan_dl_address_cut",
+      "documents": [
+        "pan_clear.jpg",
+        "dl_address_cut.jpg"
+      ],
+      "expected_status": "ACTION_REQUIRED",
+      "expected_mismatches": [],
+      "description": "Licence without address."
+    },
+    {
+      "id": "pan_only",
+      "documents": [
+        "pan_clear.jpg"
+      ],
+      "expected_status": "INCOMPLETE",
+      "expected_mismatches": [],
+      "description": "No OVD yet."
+    },
+    {
+      "id": "different_people",
+      "documents": [
+        "pan_clear.jpg",
+        "dl_rohan.jpg"
+      ],
+      "expected_status": "NEEDS_REVIEW",
+      "expected_mismatches": [
+        "name",
+        "dob",
+        "father_name"
+      ],
+      "description": "PAN and licence of different people."
+    }
+  ]
+}

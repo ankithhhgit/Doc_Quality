@@ -1,0 +1,25 @@
+{
+  "type": "PAN",
+  "name": "PAN card",
+  "issuer": "Income Tax Department, Government of India",
+  "identify": {
+    "keywords": [["income\\s+tax\\s+department", 3], ["permanent\\s+account\\s+number", 3], ["\\bgovt\\.?\\s+of\\s+india\\b", 0.5]],
+    "exclude": ["form\\s+no\\.?\\s*60", "does\\s+not\\s+have\\s+a\\s+permanent"],
+    "id_field": "pan_number"
+  },
+  "versions": [
+    {"id": "card", "label": "PAN card (labelled layout)", "required": ["pan_number", "name", "dob"], "optional": ["father_name"]}
+  ],
+  "other_labels": ["income\\s+tax\\s+department", "govt\\.?\\s+of\\s+india", "signature"],
+  "fields": {
+    "pan_number": {
+      "label": "PAN", "kind": "identifier", "labels": ["permanent\\s+account\\s+number(\\s+card)?"],
+      "strategies": ["label", "pattern"], "pattern": "[A-Z]{5}[0-9]{4}[A-Z]", "template": "LLLLLDDDDL",
+      "normaliser": "compact_upper", "validators": ["pan_structure"], "sensitive": true, "mask": "pan", "min_confidence": 70
+    },
+    "name": {"label": "Name", "kind": "name", "labels": ["^name\\b"], "normaliser": "name", "validators": ["person_name"], "compare_as": "name", "min_confidence": 70},
+    "father_name": {"label": "Father's name", "kind": "name", "labels": ["father'?s?\\s+name"], "normaliser": "name", "validators": ["person_name"], "compare_as": "father_name", "min_confidence": 70},
+    "dob": {"label": "Date of birth", "kind": "date", "labels": ["date\\s+of\\s+birth", "\\bdob\\b"], "normaliser": "date", "validators": ["date_of_birth"], "compare_as": "dob", "min_confidence": 70}
+  },
+  "notes": "Older PAN designs print name and father's name without labels; they are not supported for automatic extraction and go to manual review as unreadable fields."
+}
