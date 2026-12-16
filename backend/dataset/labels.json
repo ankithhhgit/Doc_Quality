@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "fictional": true,
+  "images": [
+    {
+      "file": "clear_invoice.jpg",
+      "category": "clear",
+      "layout": "invoice",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Sharp, well-lit invoice with a full page outline.",
+      "exif_orientation": null
+    },
+    {
+      "file": "clear_bank_statement.jpg",
+      "category": "clear",
+      "layout": "bank_statement",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Sharp, well-lit bank statement.",
+      "exif_orientation": null
+    },
+    {
+      "file": "clear_id_card.jpg",
+      "category": "clear",
+      "layout": "id_card",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Fictional SPECIMEN identity card, landscape format.",
+      "exif_orientation": null
+    },
+    {
+      "file": "clear_minimal_text.jpg",
+      "category": "clear",
+      "layout": "minimal",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Clear page with only a heading and one sentence: must not be rejected for having little text.",
+      "exif_orientation": null
+    },
+    {
+      "file": "blurry_gaussian_letter.jpg",
+      "category": "blurry",
+      "layout": "letter",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "blurry"
+      ],
+      "description": "Out-of-focus letter (Gaussian blur r=3).",
+      "exif_orientation": null
+    },
+    {
+      "file": "blurry_gaussian_form.jpg",
+      "category": "blurry",
+      "layout": "form",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "blurry"
+      ],
+      "description": "Heavily out-of-focus form (Gaussian blur r=4).",
+      "exif_orientation": null
+    },
+    {
+      "file": "blurry_motion_invoice.jpg",
+      "category": "blurry",
+      "layout": "invoice",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "motion_blur"
+      ],
+      "description": "Camera shake: 21 px motion blur at 10 degrees.",
+      "exif_orientation": null
+    },
+    {
+      "file": "dark_bank_statement.jpg",
+      "category": "dark",
+      "layout": "bank_statement",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "too_dark"
+      ],
+      "description": "Severely underexposed (x0.22) with low-light noise.",
+      "exif_orientation": null
+    },
+    {
+      "file": "dark_letter.jpg",
+      "category": "dark",
+      "layout": "letter",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "too_dark"
+      ],
+      "description": "Underexposed (x0.30) with low-light noise.",
+      "exif_orientation": null
+    },
+    {
+      "file": "glare_invoice.jpg",
+      "category": "glare",
+      "layout": "invoice",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "glare"
+      ],
+      "description": "Specular reflection over the invoice line items.",
+      "exif_orientation": null
+    },
+    {
+      "file": "glare_bank_statement.jpg",
+      "category": "glare",
+      "layout": "bank_statement",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "glare"
+      ],
+      "description": "Flash glare over the transaction table.",
+      "exif_orientation": null
+    },
+    {
+      "file": "cropped_right_letter.jpg",
+      "category": "cropped",
+      "layout": "letter",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "cut_off"
+      ],
+      "description": "Right third of the page is outside the frame.",
+      "exif_orientation": null
+    },
+    {
+      "file": "cropped_bottom_form.jpg",
+      "category": "cropped",
+      "layout": "form",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "cut_off"
+      ],
+      "description": "Bottom of the page is outside the frame.",
+      "exif_orientation": null
+    },
+    {
+      "file": "lowres_small_image.jpg",
+      "category": "low_resolution",
+      "layout": "invoice",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "low_resolution"
+      ],
+      "description": "Whole image only 300x400 px.",
+      "exif_orientation": null
+    },
+    {
+      "file": "lowres_tiny_text.jpg",
+      "category": "low_resolution",
+      "layout": "bank_statement",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "text_too_small"
+      ],
+      "description": "2 MP photo but the page is far away: characters ~7 px tall.",
+      "exif_orientation": null
+    },
+    {
+      "file": "nondoc_landscape.jpg",
+      "category": "non_document",
+      "layout": "none",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "not_a_document"
+      ],
+      "description": "Landscape scene, no page, no text.",
+      "exif_orientation": null
+    },
+    {
+      "file": "nondoc_still_life.jpg",
+      "category": "non_document",
+      "layout": "none",
+      "expected_decision": "REJECTED",
+      "expected_reasons": [
+        "not_a_document"
+      ],
+      "description": "Coloured objects on a wooden table.",
+      "exif_orientation": null
+    },
+    {
+      "file": "rotated_sideways_letter.jpg",
+      "category": "rotated",
+      "layout": "letter",
+      "expected_decision": "ACCEPTED_AFTER_CORRECTION",
+      "expected_reasons": [],
+      "description": "Letter photographed sideways (90 deg), no EXIF tag: OSD must detect it.",
+      "exif_orientation": null
+    },
+    {
+      "file": "edge_exif_upside_down_form.jpg",
+      "category": "edge_case",
+      "layout": "form",
+      "expected_decision": "ACCEPTED_AFTER_CORRECTION",
+      "expected_reasons": [],
+      "description": "Upside-down sensor data with EXIF orientation 3.",
+      "exif_orientation": 3
+    },
+    {
+      "file": "edge_glare_in_margin.jpg",
+      "category": "edge_case",
+      "layout": "minimal",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Glare hotspot on the empty lower margin only: should not be rejected.",
+      "exif_orientation": null
+    },
+    {
+      "file": "edge_white_page_dark_desk.jpg",
+      "category": "edge_case",
+      "layout": "letter",
+      "expected_decision": "ACCEPTED",
+      "expected_reasons": [],
+      "description": "Well-lit page on a very dark desk: low mean brightness must not be called 'too dark'.",
+      "exif_orientation": null
+    }
+  ]
+}
